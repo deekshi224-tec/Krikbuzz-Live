@@ -1,3 +1,4 @@
+import { calculateInningsAnalytics } from "./inningsAnalytics.js";
 export function formatOvers(legalBalls) {
   const safe = Math.max(0, Number(legalBalls) || 0);
   const completed = Math.floor(safe / 6);
@@ -190,6 +191,7 @@ export function computeInningsState(balls, { battingTeam, bowlingTeam, totalOver
     oversSummary: overSummaries,
     fours: batting.reduce((s, b) => s + b.fours, 0),
     sixes: batting.reduce((s, b) => s + b.sixes, 0),
+    analytics: calculateInningsAnalytics(balls),
     lastBall,
   };
 }
