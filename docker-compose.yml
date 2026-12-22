@@ -1,0 +1,52 @@
+# Optional horizontal scale-out (Good-to-have G1):
+# Runs 2 Krikbuzz Live API/WS instances synchronized via Redis pub/sub behind Nginx.
+# Usage: docker compose up --build
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  api-1:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "node server/src/index.js"
+    environment:
+      PORT: "3000"
+      INSTANCE_ID: "api-1"
+      SIM_ENABLED: "true"
+      REDIS_URL: "redis://redis:6379"
+      DB_PATH: "/app/data/krikbuzz.db"
+      AUTH_SECRET: "shared-cluster-secret-change-in-prod"
+    depends_on:
+      - redis
+
+  api-2:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "node server/src/index.js"
+    environment:
+      PORT: "3000"
+      INSTANCE_ID: "api-2"
+      SIM_ENABLED: "false" # api-1 runs the single demo ball simulator; api-2 receives via Redis pub/sub!
+      REDIS_URL: "redis://redis:6379"
+      DB_PATH: "/app/data/krikbuzz.db"
+      AUTH_SECRET: "shared-cluster-secret-change-in-prod"
+    depends_on:
+      - redis
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-1
+      - api-2
