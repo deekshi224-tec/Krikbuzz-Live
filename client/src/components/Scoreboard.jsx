@@ -193,7 +193,7 @@ export default function Scoreboard({ scorecard, connectedFans, flashKind, summar
       )}
 
       {/* This over */}
-      {/* Innings Analytics */}
+            {/* Innings Analytics */}
       {scorecard[scorecard.currentInnings === 2 ? 'innings2' : 'innings1']?.analytics && (
         <div className="sb-rates">
           <div className="rate-box">
@@ -209,9 +209,24 @@ export default function Scoreboard({ scorecard, connectedFans, flashKind, summar
               {scorecard[scorecard.currentInnings === 2 ? 'innings2' : 'innings1'].analytics.boundaryPercentage}%
             </div>
           </div>
+
+          <div className="rate-box">
+            <div className="rate-label">Dot Balls</div>
+            <div className="rate-val">
+              {scorecard[scorecard.currentInnings === 2 ? 'innings2' : 'innings1'].analytics.dotBalls}
+            </div>
+          </div>
+
+          <div className="rate-box">
+            <div className="rate-label">Boundary Runs</div>
+            <div className="rate-val">
+              {scorecard[scorecard.currentInnings === 2 ? 'innings2' : 'innings1'].analytics.boundaryRuns}
+            </div>
+          </div>
         </div>
-      )}
-      <div className="this-over-row">
+      )} 
+
+       <div className="this-over-row">
         <span className="this-over-label">Over {scorecard.currentOver}</span>
         <div className="ball-strip" aria-label="Deliveries in current over">
           {scorecard.thisOver?.length > 0 ? (
