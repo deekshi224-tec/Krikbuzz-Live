@@ -26,3 +26,32 @@ test("handles an empty innings", () => {
   assert.equal(result.boundaryRuns, 0);
   assert.equal(result.boundaryPercentage, 0);
 });
+
+test("handles innings with only extras", () => {
+  const balls = [
+    { legal: false, runs: 1, runsBatter: 0 },
+    { legal: false, runs: 2, runsBatter: 0 }
+  ];
+
+  const result = calculateInningsAnalytics(balls);
+
+  assert.equal(result.dotBalls, 0);
+  assert.equal(result.dotBallPercentage, 0);
+  assert.equal(result.boundaryRuns, 0);
+  assert.equal(result.boundaryPercentage, 0);
+});
+
+test("handles innings without boundaries", () => {
+  const balls = [
+    { legal: true, runs: 0, runsBatter: 0 },
+    { legal: true, runs: 1, runsBatter: 1 },
+    { legal: true, runs: 2, runsBatter: 2 }
+  ];
+
+  const result = calculateInningsAnalytics(balls);
+
+  assert.equal(result.dotBalls, 1);
+  assert.equal(result.dotBallPercentage, 33.3);
+  assert.equal(result.boundaryRuns, 0);
+  assert.equal(result.boundaryPercentage, 0);
+});
