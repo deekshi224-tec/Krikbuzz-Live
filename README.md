@@ -118,3 +118,20 @@ flowchart LR
 2. **Single Node event-loop & WebSocket fan-out CPU/RAM**: 100k open TCP sockets hold significant RAM (~20–40 KB/socket → 2–4 GB) and looping over 100k sockets on one thread spikes tail latency. *Fix*: Run a fleet of stateless WS edge gateways behind an L4/L7 load balancer, using **Redis Pub/Sub / NATS** (`EventBus` is already designed for this!) to fan out one ball event to all gateways, and **shard/batch** socket writes.
 3. **Thundering herd on reconnect / match start**: If a stadium cell tower blinks and 30,000 fans reconnect at once with `?since=<seq>`, hammering SQLite/Postgres with 30,000 identical `SELECT` queries kills the DB. *Fix*: Serve recent balls from a **Redis ring-buffer / in-memory hot cache** (or CDN edge cache for REST `/balls?since=`), add **jittered exponential backoff** on the client, and rate-limit reconnect bursts.
 4. **Chat & LLM rate/cost blowup**: 100k fans cannot all hit an LLM simultaneously. *Fix*: Generate AI commentary **once per ball** (shared across all fans), cache popular "Ask the match" answers per `(matchId, lastSeq, normalizedQuestion)` in Redis, and partition chat into room shards with aggressive moderation queues.
+
+
+## AI Usage Log
+
+AI assistance was used during the development of Krikbuzz Live.
+
+| Task | AI Assistance |
+|------|---------------|
+| Project planning | Application structure and feature planning |
+| Backend development | API and analytics implementation |
+| Frontend development | Scoreboard and UI improvements |
+| Testing | Unit tests and edge-case validation |
+| Documentation | README and architecture documentation |
+| Debugging | Identifying and resolving code errors |
+
+AI-generated suggestions were reviewed, modified, and tested
+before integration into the project.
